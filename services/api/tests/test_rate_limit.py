@@ -1,6 +1,8 @@
 """Auth rate limits (429 + Retry-After), proxy-aware client IP, and security headers."""
 
 import ipaddress
+import math
+import time
 from typing import Any
 
 import httpx
@@ -16,6 +18,22 @@ from aqua_api.ratelimit import (
 from aqua_core.settings import Settings, parse_rate
 
 PASSWORD = "correct-horse-battery"
+
+
+@pytest.fixture(autouse=True)
+def frozen_window_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Pin limiters built without a clock one second into the current minute.
+
+    The limiter counts in fixed windows (`floor(now / window)`), so a test that makes several
+    requests could straddle a minute boundary and see a fresh counter (flaky on a slow runner).
+    """
+    pinned = math.floor(time.time() / 60) * 60 + 1.0
+    original_init = RateLimiter.__init__
+
+    def init(self: RateLimiter, settings: Settings, backend: Any, clock: Any = None) -> None:
+        original_init(self, settings, backend, clock or (lambda: pinned))
+
+    monkeypatch.setattr(RateLimiter, "__init__", init)
 
 
 @pytest.fixture
