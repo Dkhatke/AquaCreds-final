@@ -12,8 +12,8 @@ share it on its own.
 | [`javascript.md`](javascript.md) | Web (Next.js), mobile (Expo) and contracts (Foundry/OpenZeppelin) packages | Frontend/contract devs |
 
 > All four Python sets were resolved together on **2026-10-19** for Python 3.12 on Linux x86_64,
-> Linux ARM64 (the Oracle VM) and macOS 14+ (Apple Silicon). Once the code exists, `uv.lock` and
-> `pnpm-lock.yaml` hold the exact versions; these files are for setup and sharing.
+> Linux ARM64 (the Oracle VM) and macOS 14+ (Apple Silicon). The code now exists: `uv.lock` and
+> `pnpm-lock.yaml` hold the exact versions, so these files are for setup and sharing only.
 
 ---
 

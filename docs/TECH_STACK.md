@@ -2,8 +2,9 @@
 
 For each layer, this document lists what the SIH 2025 prototype/PPT used, what v2 uses, which alternatives
 were considered, and why. Versions are the latest stable releases checked on **2026-10-19**. Exact pins
-live in [`../requirements/`](../requirements/) and the lockfiles (`uv.lock`, `pnpm-lock.yaml`) once code
-exists.
+live in [`../requirements/`](../requirements/) and the lockfiles (`uv.lock`, `pnpm-lock.yaml`).
+This is the design-time evaluation (2026-10-19); what was actually built, and the decisions made since, are in
+[CONTEXT.md](CONTEXT.md) and [PROJECT_STORY.md](PROJECT_STORY.md).
 
 Legend: ✅ chosen · 🔁 kept as baseline / fallback · ❌ rejected
 
