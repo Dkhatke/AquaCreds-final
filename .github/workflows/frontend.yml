@@ -27,9 +27,16 @@ jobs:
           enable-cache: true
       - name: System libraries for WeasyPrint (in case API modules import aqua_mrv)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
+          # The runner's apt mirrors occasionally fail to resolve; retry instead of failing the job.
+          for attempt in 1 2 3 4; do
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+              libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core; then
+              exit 0
+            fi
+            echo "apt attempt $attempt failed; retrying in 30s"
+            sleep 30
+          done
+          exit 1
       # Version comes from the root package.json "packageManager" field.
       - uses: pnpm/action-setup@v6.1.0
       - uses: actions/setup-node@v7.1.0
