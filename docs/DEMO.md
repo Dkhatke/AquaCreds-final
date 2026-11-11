@@ -25,7 +25,8 @@ and only missing steps are completed; existing passwords are left unchanged.
 Only against a local Anvil (chain id 31337; anything else is refused):
 
 ```bash
-docker run --rm -p 8545:8545 ghcr.io/foundry-rs/foundry:v1.7.0 anvil --host 0.0.0.0 --chain-id 31337
+docker run -d --name aquacreds-anvil -p 8545:8545 ghcr.io/foundry-rs/foundry:v1.7.0 "anvil --host 0.0.0.0 --chain-id 31337"
+# the image's entrypoint is `sh -c`, so the whole command must be one quoted string; stop it with: docker rm -f aquacreds-anvil
 REGISTRAR_ADDRESS=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
 VERIFIER_ADDRESS=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC \
 ISSUER_ADDRESS=0x90F79bf6EB2c4f870365E785982E1f101E93b906 \
