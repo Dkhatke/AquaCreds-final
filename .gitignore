@@ -76,3 +76,6 @@ contracts/dependencies/
 # pnpm / vitest
 .pnpm-store/
 coverage/
+
+# local demo state (pid files, logs, Anvil chain state, deployed addresses)
+.demo/

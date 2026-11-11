@@ -46,4 +46,16 @@ abis: ## Rebuild contracts and export ABIs/bytecode to packages/aqua_chain (comm
 test: ## Run the Python test suite
 	uv run pytest
 
-.PHONY: help sync dev down nuke logs smoke migrate revision lint fmt abis test
+demo: ## One-command local demo: services, local chain, seeded synthetic project, API + worker + web
+	infra/scripts/demo.sh up
+
+demo-down: ## Stop the local demo (chain state and data are kept)
+	infra/scripts/demo.sh down
+
+demo-status: ## Show what the local demo is running
+	infra/scripts/demo.sh status
+
+demo-reset: ## Wipe the demo chain and dev volumes: make demo-reset ARGS=--yes
+	infra/scripts/demo.sh reset $(ARGS)
+
+.PHONY: help sync dev down nuke logs smoke migrate revision lint fmt abis test demo demo-down demo-status demo-reset

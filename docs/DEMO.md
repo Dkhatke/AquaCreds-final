@@ -5,6 +5,16 @@ not satellite data and not a real project. Never show it as real.
 
 ## Run it
 
+**One command:** `make sync` once, then `make demo`. It starts Docker Desktop if needed, brings up PostGIS,
+Valkey and SeaweedFS, runs a local Anvil chain (its state is kept in `.demo/anvil`), deploys the contracts,
+seeds the demo with `--with-chain`, and starts the API, worker and web app on the host
+([infra/scripts/demo.sh](../infra/scripts/demo.sh)). `make demo-status` shows what is up, `make demo-down`
+stops it (chain and data are kept), and `make demo-reset ARGS=--yes` wipes the chain and local dev volumes. If
+the chain state is lost while the database still holds a demo, the script stops and tells you to reset, because
+the issued credits would no longer exist on the chain. Your `.env` is not modified.
+
+By hand, step by step:
+
 ```bash
 make sync                     # local .venv with every workspace package
 make dev                      # dev stack: PostGIS, Valkey, SeaweedFS, migrate, api, worker
