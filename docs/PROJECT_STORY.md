@@ -100,7 +100,7 @@ database is the filing cabinet. The blockchain is a public notice board nobody c
 |---|---|---|
 | **Python 3.12** with **uv** | Language and package manager | Shares geo and ML code between API and worker; uv gives reproducible installs |
 | **FastAPI** | The API | Fast, typed, auto-generates OpenAPI docs at `/docs` |
-| **SQLAlchemy 2 (async)**, **Alembic** | Database access and migrations | Mature, safe schema changes (14 migrations so far, head `0013_api_gaps`) |
+| **SQLAlchemy 2 (async)**, **Alembic** | Database access and migrations | Mature, safe schema changes (15 migration files, some of them merge points; head `0013_api_gaps`) |
 | **PostgreSQL 17 + PostGIS** (image `imresamu/postgis:17-3.6`) | Data plus maps and geometry | Needed for overlap checks (no double-counting land); that image supports ARM, the official one did not |
 | **GeoAlchemy2** | PostGIS from Python | Geometry columns and spatial queries |
 | **Celery + Valkey** | Background jobs and queue | Slow work stays off the API; queues: default, geo, ml, chain, reports |
@@ -123,7 +123,7 @@ database is the filing cabinet. The blockchain is a public notice board nobody c
 | Tech | What it does | Why |
 |---|---|---|
 | **Solidity 0.8.30, OpenZeppelin 5** | Smart contracts | Industry standard, audited building blocks |
-| **Foundry** (via Docker, `contracts/forge.sh`) | Build and test contracts | Fast; 93 tests, 100% coverage, invariant tests, Slither clean |
+| **Foundry** (via Docker, `contracts/forge.sh`) | Build and test contracts | Fast; unit and invariant tests, 100% coverage reported on the contract suites, Slither clean (per the PRs) |
 | **ERC-1155** | Credit token | One contract holds many "vintages" (credit batches per year) with burn for retirement |
 | **web3.py + custodial HD relayer** | Backend signs transactions for NGOs | Field users need no crypto wallet knowledge |
 | **Polygon Amoy testnet / Anvil** | Test networks | Free; Anvil (chain 31337) for local runs |
@@ -170,8 +170,13 @@ Outputs are always labelled "estimated, pending accredited verification".
 2. **Features:** for each point, 12 dry-season Sentinel-2 scenes (Nov 2020 - Mar 2021) plus Copernicus DEM
    elevation. Extraction took about 9.5 hours and about 165,000 requests, using little RAM.
 3. **Training:** Random Forest vs LightGBM vs XGBoost with **spatial cross-validation** (5 folds by
-   geography) and a **held-out region** (Gulf of Kutch) to test generalisation honestly. LightGBM won and
-   was exported to ONNX.
+   geography) and a **held-out region** (Gulf of Kutch) to test generalisation honestly. The selection rule
+   was fixed before training. The three models were within 0.004 of each other on held-out macro-F1, so
+   LightGBM was chosen by the tie-break rules (CV score, then simplicity), not by a clear margin. It was
+   exported to ONNX.
+   **Honest results (v1.1, LightGBM):** CV macro-F1 0.760 (±0.025). Held-out Gulf of Kutch macro-F1 0.638
+   across six classes. Mangrove F1 0.945 on that held-out region (precision 0.983, recall 0.911). The model is
+   strong for mangrove versus the rest, and weaker on the small classes.
 4. **Serving:** the worker downloads the model from storage and checks its SHA-256 before use.
 5. **Versioning:** v1 kept for provenance; v1.1 re-extracted the features after the DEM fix and gave
    identical metrics. Model card and metrics JSON live in `ml/model_cards/`.
