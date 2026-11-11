@@ -167,8 +167,20 @@ make smoke                      # readiness check and an API → queue → worke
 
 ### 2. Full demo: web console, local chain and seeded data
 
-This is the way to see everything. It uses synthetic data only, and the walkthrough is in
-[docs/DEMO.md](docs/DEMO.md).
+This is the way to see everything, and it uses synthetic data only. One command does all of it (it starts
+Docker Desktop if needed, runs a local chain, deploys the contracts, seeds the demo and starts the API, worker
+and web app):
+
+```bash
+make sync            # once: Python environment
+make demo            # first run takes several minutes (image pulls, deployment, seeding)
+make demo-status     # what is running
+make demo-down       # stop everything; the chain and data are kept for next time
+make demo-reset ARGS=--yes   # wipe the demo chain and the local dev volumes, start from scratch
+```
+
+The script is [infra/scripts/demo.sh](infra/scripts/demo.sh); state and logs live in the git-ignored `.demo/`.
+The manual steps behind it, and what the demo contains, are in [docs/DEMO.md](docs/DEMO.md). To do it by hand:
 
 ```bash
 # local test chain (single-string command, because the Foundry image runs `sh -c`)
@@ -213,6 +225,7 @@ and location features.
 | `make fmt` | Auto-fix lint and format |
 | `make migrate` | Apply database migrations inside the stack |
 | `make revision m="add x"` | Create a new Alembic migration |
+| `make demo` / `make demo-down` | Start or stop the full local demo (see above) |
 | `make abis` | Rebuild the contracts and export ABIs into `packages/aqua_chain` (commit the result) |
 | `pnpm check` | JS workspace: lint, typecheck, tests (run from the repo root) |
 | `pnpm gen:api` | Regenerate the TypeScript client after an API change (commit the result) |
@@ -407,7 +420,6 @@ an Amoy RPC key with faucet POL (for a real testnet run), and the DNS records.
 **Operations**
 - Pilot sites and field evaluation (Phase 10 in the plan).
 - Dependabot security updates, and a process for the recurring pip-audit advisories.
-- A one-command demo (`make demo`) that starts and stops everything.
 
 ---
 

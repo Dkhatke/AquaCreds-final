@@ -77,5 +77,8 @@ contracts/dependencies/
 .pnpm-store/
 coverage/
 
+# local demo state (pid files, logs, Anvil chain state, deployed addresses)
+.demo/
+
 # written by `next dev` (agent rules); not part of the repo
 apps/web/AGENTS.md
