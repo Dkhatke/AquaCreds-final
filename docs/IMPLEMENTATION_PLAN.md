@@ -3,7 +3,9 @@
 > Blockchain-based Blue Carbon Registry and MRV system (SIH25038, team VISSDOM), rebuilt from scratch as a
 > production-grade MVP with a strong, honest ML core.
 >
-> Status: **planning, revision 2** (re-verified against BM FR05.001 / AR-TOOL14) · Last updated: 2026-10-19
+> Status: **planning, revision 2** (re-verified against BM FR05.001 / AR-TOOL14) · Last updated: 2026-10-19.
+> This is the original plan. For what has been built since then, see the status log in [CONTEXT.md](CONTEXT.md)
+> and [PROJECT_STORY.md](PROJECT_STORY.md).
 >
 > Companion documents:
 > - [TECH_STACK.md](TECH_STACK.md): every technology choice, the alternatives considered, and why.
