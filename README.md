@@ -325,7 +325,8 @@ ID.
 - A hash-chained audit log, with a verify endpoint that detects tampering.
 - Scanning in CI: pip-audit (Python dependencies), Trivy (container images), gitleaks (secrets, full history).
 
-Report vulnerabilities privately to the maintainer rather than in a public issue.
+To report a vulnerability, follow [SECURITY.md](SECURITY.md) (private reporting, not a public issue). Weekly
+dependency updates come from Dependabot (`.github/dependabot.yml`).
 
 ---
 
