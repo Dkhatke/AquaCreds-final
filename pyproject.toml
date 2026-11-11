@@ -22,7 +22,7 @@ dev = [
     "h3~=4.5",
     "pandas~=3.0",
     # PDF text extraction in aqua_mrv report tests
-    "pypdf~=6.21",
+    "pypdf>=6.21,<8.0",
     # builds tiny synthetic ONNX models in the classifier tests (the real model is a DVC output)
     "onnx~=1.23",
 ]
