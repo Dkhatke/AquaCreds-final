@@ -16,8 +16,8 @@
     "gen:api": "uv run python scripts/export_openapi.py && pnpm --filter @aquacreds/api-client run generate"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "turbo": "2.11.9",
+    "@biomejs/biome": "2.6.7",
+    "turbo": "2.11.11",
     "typescript": "7.0.2"
   }
 }
