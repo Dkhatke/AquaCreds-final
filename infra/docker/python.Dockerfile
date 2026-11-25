@@ -5,7 +5,7 @@
 #                                          source is bind-mounted by compose for hot reload)
 ARG PYTHON_VERSION=3.12
 
-FROM ghcr.io/astral-sh/uv:0.13.1 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 # ---------------------------------------------------------------- base
 FROM python:${PYTHON_VERSION}-slim AS base
